@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкция — Web Attack Detector</title>
+    <style>
+        :root {
+            --bg-base: #090d16;
+            --bg-surface: #111827;
+            --bg-elevated: #1a2333;
+            --bg-code: #0b1120;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.24);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-red: #ef4444;
+            --accent-amber: #f59e0b;
+            --accent-cyan: #38bdf8;
+            --accent-emerald: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(circle at 15% 0%, rgba(239, 68, 68, 0.08), transparent 40%),
+                        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.07), transparent 40%),
+                        var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 24px 16px 48px;
+        }
+
+        .wrapper {
+            max-width: 940px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: rgba(17, 24, 39, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 24px;
+            position: sticky;
+            top: 12px;
+            z-index: 20;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(239, 68, 68, 0.06));
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand h1 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .brand span {
+            display: block;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .topbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            transition: all 0.18s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-color: rgba(239, 68, 68, 0.6);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #f87171, #ef4444);
+            border-color: #f87171;
+        }
+
+        .hero-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .hero-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .hero-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 760px;
+        }
+
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .pipe-step {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .pipe-num {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            padding: 3px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .pipe-step h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .pipe-step p {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .section-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 18px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .step-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .section-card p, .section-card li {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .section-card ul, .section-card ol {
+            padding-left: 20px;
+            margin-top: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .section-card li strong {
+            color: var(--text-primary);
+        }
+
+        code.inline {
+            font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+            font-size: 12.5px;
+            background: var(--bg-code);
+            color: #7dd3fc;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .code-block {
+            position: relative;
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+            font-size: 13px;
+            color: #e2e8f0;
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--bg-elevated);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .copy-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-cyan);
+        }
+
+        .tags-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .badge-high { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .badge-med { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+        .badge-low { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+
+        .github-footer {
+            margin-top: 28px;
+            background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+            border: 1px solid var(--border-strong);
+            border-radius: 18px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .gh-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .gh-info h4 {
+            font-size: 17px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gh-info p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .gh-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .gh-link:hover { text-decoration: underline; }
+
+        .qr-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 14px;
+            text-decoration: none;
+        }
+
+        .qr-img {
+            width: 116px;
+            height: 116px;
+            border-radius: 10px;
+            display: block;
+            background: #ffffff;
+        }
+
+        .qr-caption {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        @media (max-width: 640px) {
+            .topbar { position: static; }
+            .hero-card, .section-card, .github-footer { padding: 18px; }
+            .github-footer { justify-content: center; text-align: center; }
+            .gh-info h4 { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-badge">📖</div>
+                <div>
+                    <h1>Руководство пользователя</h1>
+                    <span>Web Attack Detector · Инструкция по эксплуатации</span>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <a href="index.html" class="btn btn-primary" id="backToDashboard">← Открыть дашборд</a>
+            </div>
+        </header>
+
+        <section class="hero-card">
+            <h2>Как использовать систему обнаружения веб-атак</h2>
+            <p>
+                <strong>Web Attack Detector</strong> — легковесная бесплатная альтернатива дорогим SIEM-системам для школ, учебных лабораторий и малого бизнеса. Система автоматически проверяет логи веб-сервера (Apache / Nginx), декодирует замаскированные URL-запросы и выявляет кибератаки по базе регулярных выражений.
+            </p>
+            <div class="pipeline">
+                <div class="pipe-step">
+                    <span class="pipe-num">Этап 1</span>
+                    <h4>Чтение логов</h4>
+                    <p>Загрузка файла <code class="inline">logs.txt</code> или <code class="inline">access.log</code> с запросами к серверу.</p>
+                </div>
+                <div class="pipe-step">
+                    <span class="pipe-num">Этап 2</span>
+                    <h4>URL-декодирование и Regex</h4>
+                    <p>Раскрытие спецсимволов (<code class="inline">%3C</code> → <code class="inline">&lt;</code>) и проверка по <code class="inline">signatures.json</code>.</p>
+                </div>
+                <div class="pipe-step">
+                    <span class="pipe-num">Этап 3</span>
+                    <h4>Оповещение и отчёт</h4>
+                    <p>Генерация <code class="inline">report.json</code>, <code class="inline">report.csv</code>, <code class="inline">blocklist.txt</code> и Telegram-алертов.</p>
+                </div>
+                <div class="pipe-step">
+                    <span class="pipe-num">Этап 4</span>
+                    <h4>Визуальный дашборд</h4>
+                    <p>Графики атак, фильтрация угроз и готовые команды блокировки для Firewall.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="section-header">
+                <div class="step-circle">1</div>
+                <h3>Работа прямо в веб-дашборде (без установки Python)</h3>
+            </div>
+            <p>Веб-интерфейс позволяет не только просматривать готовый отчёт, но и проверять собственные лог-файлы прямо в браузере:</p>
+            <ul>
+                <li><strong>Загрузка своего лога:</strong> нажмите кнопку <strong>«📂 Загрузить лог»</strong> в верхней панели дашборда (или перетащите файл <code class="inline">.txt</code> / <code class="inline">.log</code>) — браузер мгновенно проверит каждую строку по сигнатурам и обновит графики.</li>
+                <li><strong>Демо-симуляция трафика:</strong> нажмите <strong>«🎲 Симуляция»</strong>, чтобы сгенерировать реалистичный поток запросов с атаками и увидеть работу аналитики в динамике.</li>
+                <li><strong>Поиск и фильтрация:</strong> используйте строку поиска по IP/URL, переключатели критичности и фильтр по типу атаки над таблицей инцидентов. Нажмите на любую строку таблицы, чтобы раскрыть полный сырой лог запроса.</li>
+                <li><strong>Экспорт и блокировка:</strong> скачайте сводку в формате <strong>CSV</strong> (для Excel) или скопируйте готовые правила блокировки IP-адресов в блоке Firewall внизу страницы.</li>
+            </ul>
+            <div class="tags-row">
+                <span class="badge badge-high">High — Критическая угроза (SQLi, XSS, sqlmap/nikto)</span>
+                <span class="badge badge-med">Medium — Средний риск (Path Traversal)</span>
+                <span class="badge badge-low">Low — Разведка и сканирование (/admin, /.git, /wp-login)</span>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="section-header">
+                <div class="step-circle">2</div>
+                <h3>Локальный запуск анализатора на Python</h3>
+            </div>
+            <p>Для автоматической обработки серверных логов, отправки уведомлений в Telegram и сохранения файлов отчётов на компьютере выполните команды в терминале (требуется Python 3.8+, сторонние библиотеки не нужны):</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <pre># 1. Скачиваем репозиторий с GitHub
+git clone https://github.com/iamirhan564-lang/web-attack-detector.git
+cd web-attack-detector
+
+# 2. (Опционально) Генерируем 1000 тестовых строк логов в logs.txt
+python3 generate_logs.py
+
+# 3. Запускаем анализатор атак (создаст report.json, report.csv, blocklist.txt)
+python3 main.py
+
+# 4. Запускаем локальный веб-сервер и открываем http://localhost:8000
+python3 -m http.server 8000</pre>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <div class="section-header">
+                <div class="step-circle">3</div>
+                <h3>Настройка уведомлений в Telegram (опционально)</h3>
+            </div>
+            <p>Если вы хотите мгновенно получать сообщения на телефон при обнаружении критических атак (<code class="inline">High</code>), создайте в папке проекта файл <code class="inline">config.py</code>:</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <pre># Файл config.py (не публикуйте токен в открытом доступе!)
+TELEGRAM_TOKEN = "1234567890:AAH_ваш_токен_от_BotFather"
+TELEGRAM_CHAT_ID = "123456789"  # Ваш числовой ID в Telegram</pre>
+            </div>
+            <ul>
+                <li>Получить <code class="inline">TELEGRAM_TOKEN</code> можно в официальном боте <strong>@BotFather</strong> командой <code class="inline">/newbot</code>.</li>
+                <li>Если файл <code class="inline">config.py</code> не создан, <code class="inline">main.py</code> продолжит спокойно работать в автономном режиме и сформирует все отчёты без ошибок.</li>
+            </ul>
+        </section>
+
+        <section class="section-card">
+            <div class="section-header">
+                <div class="step-circle">4</div>
+                <h3>Добавление новых правил в signatures.json и блокировка IP</h3>
+            </div>
+            <p>Вы можете легко расширять базу обнаружения в файле <code class="inline">signatures.json</code>, добавляя собственные регулярные выражения:</p>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this)">Копировать</button>
+                <pre>{
+    "SQL-инъекция": {
+        "patterns": ["(?i)union\\s+select", "(?i)or\\s+1=1", "(?i)drop\\s+table"],
+        "severity": "High"
+    }
+}</pre>
+            </div>
+            <p style="margin-top: 14px;">
+                После анализа все IP-адреса нарушителей автоматически попадают в файл <code class="inline">blocklist.txt</code> и в панель <strong>Firewall</strong> на дашборде — администратору достаточно скопировать команды для <strong>Windows Firewall (netsh)</strong> или <strong>Linux (iptables / UFW)</strong> и выполнить их от имени администратора.
+            </p>
+        </section>
+
+        <footer class="github-footer">
+            <div class="gh-info">
+                <h4>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.67.42.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                    </svg>
+                    Исходный код проекта на GitHub
+                </h4>
+                <p>Автор проекта: Ибрагимов Амир · Репозиторий с кодом анализатора, правилами и документацией:</p>
+                <a class="gh-link" href="https://github.com/iamirhan564-lang/web-attack-detector" target="_blank" rel="noopener noreferrer">
+                    github.com/iamirhan564-lang/web-attack-detector ↗
+                </a>
+            </div>
+            <a class="qr-card" href="https://github.com/iamirhan564-lang/web-attack-detector" target="_blank" rel="noopener noreferrer">
+                <img class="qr-img" src="github-qr.png" alt="QR-код репозитория GitHub">
+                <span class="qr-caption">QR-код на GitHub</span>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        function copyCode(btn) {
+            const pre = btn.parentElement.querySelector('pre');
+            if (!pre) return;
+            navigator.clipboard.writeText(pre.innerText).then(() => {
+                const prev = btn.innerText;
+                btn.innerText = '✓ Скопировано';
+                setTimeout(() => { btn.innerText = prev; }, 1800);
+            });
+        }
+
+        // Если окно было открыто как popup из дашборда, кнопка может вернуть фокус или закрыть popup
+        document.getElementById('backToDashboard').addEventListener('click', function (e) {
+            if (window.opener && !window.opener.closed) {
+                e.preventDefault();
+                window.opener.focus();
+                window.close();
+            }
+        });
+    </script>
+</body>
+</html>

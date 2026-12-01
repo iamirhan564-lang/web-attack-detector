@@ -1,54 +1,248 @@
 {
-    "date": "28.11.2026 11:53",
-    "total_attacks": 5,
+    "date": "01.12.2026 07:08",
+    "total_requests": 31,
+    "clean_requests": 9,
+    "total_attacks": 22,
     "attack_stats": {
-        "192.241.221.5": 1,
-        "45.55.12.99": 1,
-        "203.0.113.42": 1,
-        "198.51.100.7": 1,
-        "85.12.34.56": 1
+        "45.55.12.99": 6,
+        "203.0.113.42": 4,
+        "85.12.34.56": 4,
+        "192.241.221.5": 3,
+        "198.51.100.7": 3,
+        "185.220.101.14": 2
     },
     "type_stats": {
-        "Сканирование уязвимостей": 2,
-        "SQL-инъекция": 1,
-        "XSS-атака (скрипт)": 1,
-        "Path Traversal": 1
+        "SQL-инъекция": 6,
+        "Сканирование уязвимостей": 5,
+        "XSS-атака (скрипт)": 4,
+        "Хакерский инструмент": 4,
+        "Path Traversal": 3
     },
     "severity_stats": {
-        "High": 2,
-        "Medium": 1,
-        "Low": 2
+        "High": 14,
+        "Medium": 3,
+        "Low": 5
     },
     "details": [
         {
             "ip": "192.241.221.5",
             "attack": "Сканирование уязвимостей",
             "severity": "Low",
+            "timestamp": "10/Oct/2023:13:55:38 -0700",
+            "method": "GET",
+            "path": "/admin/config.php",
+            "status": 404,
             "raw_log": "192.241.221.5 - - [10/Oct/2023:13:55:38 -0700] \"GET /admin/config.php HTTP/1.1\" 404 209"
         },
         {
             "ip": "45.55.12.99",
             "attack": "SQL-инъекция",
             "severity": "High",
+            "timestamp": "10/Oct/2023:13:56:01 -0700",
+            "method": "GET",
+            "path": "/login.php?user=admin' OR 1=1 --",
+            "status": 200,
             "raw_log": "45.55.12.99 - - [10/Oct/2023:13:56:01 -0700] \"GET /login.php?user=admin' OR 1=1 -- HTTP/1.1\" 200 1044"
         },
         {
             "ip": "203.0.113.42",
             "attack": "XSS-атака (скрипт)",
             "severity": "High",
+            "timestamp": "10/Oct/2023:13:57:22 -0700",
+            "method": "GET",
+            "path": "/search?q=<script>alert('Hacked')</script>",
+            "status": 200,
             "raw_log": "203.0.113.42 - - [10/Oct/2023:13:57:22 -0700] \"GET /search?q=<script>alert('Hacked')</script> HTTP/1.1\" 200 512"
         },
         {
             "ip": "198.51.100.7",
             "attack": "Path Traversal",
             "severity": "Medium",
+            "timestamp": "10/Oct/2023:13:58:05 -0700",
+            "method": "GET",
+            "path": "/../../etc/passwd",
+            "status": 403,
             "raw_log": "198.51.100.7 - - [10/Oct/2023:13:58:05 -0700] \"GET /../../etc/passwd HTTP/1.1\" 403 102"
         },
         {
             "ip": "85.12.34.56",
+            "attack": "Хакерский инструмент",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:13:59:00 -0700",
+            "method": "GET",
+            "path": "/wp-login.php",
+            "status": 200,
+            "raw_log": "85.12.34.56 - - [10/Oct/2023:13:59:00 -0700] \"GET /wp-login.php HTTP/1.1\" 200 300 (User-Agent: sqlmap/1.5)"
+        },
+        {
+            "ip": "45.55.12.99",
+            "attack": "SQL-инъекция",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:01:04 -0700",
+            "method": "GET",
+            "path": "/products.php?id=5%20UNION%20SELECT%20username,password%20FROM%20users",
+            "status": 200,
+            "raw_log": "45.55.12.99 - - [10/Oct/2023:14:01:04 -0700] \"GET /products.php?id=5%20UNION%20SELECT%20username,password%20FROM%20users HTTP/1.1\" 200 1890"
+        },
+        {
+            "ip": "45.55.12.99",
+            "attack": "SQL-инъекция",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:01:19 -0700",
+            "method": "POST",
+            "path": "/api/auth?id=1;%20DROP%20TABLE%20sessions",
+            "status": 500,
+            "raw_log": "45.55.12.99 - - [10/Oct/2023:14:01:19 -0700] \"POST /api/auth?id=1;%20DROP%20TABLE%20sessions HTTP/1.1\" 500 312"
+        },
+        {
+            "ip": "45.55.12.99",
+            "attack": "SQL-инъекция",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:02:45 -0700",
+            "method": "GET",
+            "path": "/profile.php?id=99' OR 1=1 --",
+            "status": 200,
+            "raw_log": "45.55.12.99 - - [10/Oct/2023:14:02:45 -0700] \"GET /profile.php?id=99' OR 1=1 -- HTTP/1.1\" 200 980"
+        },
+        {
+            "ip": "203.0.113.42",
+            "attack": "XSS-атака (скрипт)",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:03:12 -0700",
+            "method": "GET",
+            "path": "/comments?text=%3Cscript%3Edocument.cookie%3C/script%3E",
+            "status": 200,
+            "raw_log": "203.0.113.42 - - [10/Oct/2023:14:03:12 -0700] \"GET /comments?text=%3Cscript%3Edocument.cookie%3C/script%3E HTTP/1.1\" 200 640"
+        },
+        {
+            "ip": "203.0.113.42",
+            "attack": "XSS-атака (скрипт)",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:03:48 -0700",
+            "method": "GET",
+            "path": "/redirect?url=javascript:alert(document.domain)",
+            "status": 400,
+            "raw_log": "203.0.113.42 - - [10/Oct/2023:14:03:48 -0700] \"GET /redirect?url=javascript:alert(document.domain) HTTP/1.1\" 400 180"
+        },
+        {
+            "ip": "85.12.34.56",
+            "attack": "Хакерский инструмент",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:05:10 -0700",
+            "method": "GET",
+            "path": "/index.php?id=1",
+            "status": 200,
+            "raw_log": "85.12.34.56 - - [10/Oct/2023:14:05:10 -0700] \"GET /index.php?id=1 HTTP/1.1\" 200 1120 (User-Agent: sqlmap/1.5)"
+        },
+        {
+            "ip": "85.12.34.56",
+            "attack": "Хакерский инструмент",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:05:33 -0700",
+            "method": "GET",
+            "path": "/cgi-bin/test.cgi",
+            "status": 404,
+            "raw_log": "85.12.34.56 - - [10/Oct/2023:14:05:33 -0700] \"GET /cgi-bin/test.cgi HTTP/1.1\" 404 198 (User-Agent: Nikto/2.1.6)"
+        },
+        {
+            "ip": "85.12.34.56",
+            "attack": "Хакерский инструмент",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:06:02 -0700",
+            "method": "GET",
+            "path": "/",
+            "status": 200,
+            "raw_log": "85.12.34.56 - - [10/Oct/2023:14:06:02 -0700] \"GET / HTTP/1.1\" 200 2326 (User-Agent: Nmap Scripting Engine)"
+        },
+        {
+            "ip": "198.51.100.7",
+            "attack": "Path Traversal",
+            "severity": "Medium",
+            "timestamp": "10/Oct/2023:14:07:14 -0700",
+            "method": "GET",
+            "path": "/download?file=..%2F..%2F..%2Fetc%2Fpasswd",
+            "status": 403,
+            "raw_log": "198.51.100.7 - - [10/Oct/2023:14:07:14 -0700] \"GET /download?file=..%2F..%2F..%2Fetc%2Fpasswd HTTP/1.1\" 403 102"
+        },
+        {
+            "ip": "198.51.100.7",
+            "attack": "Path Traversal",
+            "severity": "Medium",
+            "timestamp": "10/Oct/2023:14:07:50 -0700",
+            "method": "GET",
+            "path": "/static/../../../../etc/passwd",
+            "status": 403,
+            "raw_log": "198.51.100.7 - - [10/Oct/2023:14:07:50 -0700] \"GET /static/../../../../etc/passwd HTTP/1.1\" 403 102"
+        },
+        {
+            "ip": "192.241.221.5",
             "attack": "Сканирование уязвимостей",
             "severity": "Low",
-            "raw_log": "85.12.34.56 - - [10/Oct/2023:13:59:00 -0700] \"GET /wp-login.php HTTP/1.1\" 200 300 (User-Agent: sqlmap/1.5)"
+            "timestamp": "10/Oct/2023:14:08:22 -0700",
+            "method": "GET",
+            "path": "/.git/config",
+            "status": 403,
+            "raw_log": "192.241.221.5 - - [10/Oct/2023:14:08:22 -0700] \"GET /.git/config HTTP/1.1\" 403 145"
+        },
+        {
+            "ip": "192.241.221.5",
+            "attack": "Сканирование уязвимостей",
+            "severity": "Low",
+            "timestamp": "10/Oct/2023:14:08:41 -0700",
+            "method": "GET",
+            "path": "/wp-login.php",
+            "status": 404,
+            "raw_log": "192.241.221.5 - - [10/Oct/2023:14:08:41 -0700] \"GET /wp-login.php HTTP/1.1\" 404 209"
+        },
+        {
+            "ip": "45.55.12.99",
+            "attack": "SQL-инъекция",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:09:15 -0700",
+            "method": "GET",
+            "path": "/catalog?cat=books%20UNION%20SELECT%201,2,version()",
+            "status": 200,
+            "raw_log": "45.55.12.99 - - [10/Oct/2023:14:09:15 -0700] \"GET /catalog?cat=books%20UNION%20SELECT%201,2,version() HTTP/1.1\" 200 1740"
+        },
+        {
+            "ip": "203.0.113.42",
+            "attack": "XSS-атака (скрипт)",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:10:03 -0700",
+            "method": "GET",
+            "path": "/avatar?img=x%20onerror=alert(1)",
+            "status": 200,
+            "raw_log": "203.0.113.42 - - [10/Oct/2023:14:10:03 -0700] \"GET /avatar?img=x%20onerror=alert(1) HTTP/1.1\" 200 420"
+        },
+        {
+            "ip": "185.220.101.14",
+            "attack": "Сканирование уязвимостей",
+            "severity": "Low",
+            "timestamp": "10/Oct/2023:14:11:18 -0700",
+            "method": "GET",
+            "path": "/admin/login",
+            "status": 403,
+            "raw_log": "185.220.101.14 - - [10/Oct/2023:14:11:18 -0700] \"GET /admin/login HTTP/1.1\" 403 160"
+        },
+        {
+            "ip": "185.220.101.14",
+            "attack": "Сканирование уязвимостей",
+            "severity": "Low",
+            "timestamp": "10/Oct/2023:14:11:44 -0700",
+            "method": "GET",
+            "path": "/.git/HEAD",
+            "status": 403,
+            "raw_log": "185.220.101.14 - - [10/Oct/2023:14:11:44 -0700] \"GET /.git/HEAD HTTP/1.1\" 403 145"
+        },
+        {
+            "ip": "45.55.12.99",
+            "attack": "SQL-инъекция",
+            "severity": "High",
+            "timestamp": "10/Oct/2023:14:13:02 -0700",
+            "method": "POST",
+            "path": "/login.php?user=root'%20OR%201=1--",
+            "status": 200,
+            "raw_log": "45.55.12.99 - - [10/Oct/2023:14:13:02 -0700] \"POST /login.php?user=root'%20OR%201=1-- HTTP/1.1\" 200 1044"
         }
     ]
 }
