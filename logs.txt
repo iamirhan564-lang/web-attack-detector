@@ -6,3 +6,26 @@
 198.51.100.7 - - [10/Oct/2023:13:58:05 -0700] "GET /../../etc/passwd HTTP/1.1" 403 102
 172.16.254.1 - - [10/Oct/2023:13:58:15 -0700] "GET /about.html HTTP/1.1" 200 1024
 85.12.34.56 - - [10/Oct/2023:13:59:00 -0700] "GET /wp-login.php HTTP/1.1" 200 300 (User-Agent: sqlmap/1.5)
+194.32.12.45 - - [10/Oct/2023:14:00:11 -0700] "GET /assets/style.css HTTP/1.1" 200 4120
+45.55.12.99 - - [10/Oct/2023:14:01:04 -0700] "GET /products.php?id=5%20UNION%20SELECT%20username,password%20FROM%20users HTTP/1.1" 200 1890
+45.55.12.99 - - [10/Oct/2023:14:01:19 -0700] "POST /api/auth?id=1;%20DROP%20TABLE%20sessions HTTP/1.1" 500 312
+172.16.254.12 - - [10/Oct/2023:14:02:00 -0700] "GET /news HTTP/1.1" 200 3410
+45.55.12.99 - - [10/Oct/2023:14:02:45 -0700] "GET /profile.php?id=99' OR 1=1 -- HTTP/1.1" 200 980
+203.0.113.42 - - [10/Oct/2023:14:03:12 -0700] "GET /comments?text=%3Cscript%3Edocument.cookie%3C/script%3E HTTP/1.1" 200 640
+203.0.113.42 - - [10/Oct/2023:14:03:48 -0700] "GET /redirect?url=javascript:alert(document.domain) HTTP/1.1" 400 180
+66.249.66.1 - - [10/Oct/2023:14:04:05 -0700] "GET /contacts.html HTTP/1.1" 200 1590
+85.12.34.56 - - [10/Oct/2023:14:05:10 -0700] "GET /index.php?id=1 HTTP/1.1" 200 1120 (User-Agent: sqlmap/1.5)
+85.12.34.56 - - [10/Oct/2023:14:05:33 -0700] "GET /cgi-bin/test.cgi HTTP/1.1" 404 198 (User-Agent: Nikto/2.1.6)
+85.12.34.56 - - [10/Oct/2023:14:06:02 -0700] "GET / HTTP/1.1" 200 2326 (User-Agent: Nmap Scripting Engine)
+194.32.12.88 - - [10/Oct/2023:14:06:30 -0700] "GET /images/logo.png HTTP/1.1" 200 8450
+198.51.100.7 - - [10/Oct/2023:14:07:14 -0700] "GET /download?file=..%2F..%2F..%2Fetc%2Fpasswd HTTP/1.1" 403 102
+198.51.100.7 - - [10/Oct/2023:14:07:50 -0700] "GET /static/../../../../etc/passwd HTTP/1.1" 403 102
+192.241.221.5 - - [10/Oct/2023:14:08:22 -0700] "GET /.git/config HTTP/1.1" 403 145
+192.241.221.5 - - [10/Oct/2023:14:08:41 -0700] "GET /wp-login.php HTTP/1.1" 404 209
+45.55.12.99 - - [10/Oct/2023:14:09:15 -0700] "GET /catalog?cat=books%20UNION%20SELECT%201,2,version() HTTP/1.1" 200 1740
+203.0.113.42 - - [10/Oct/2023:14:10:03 -0700] "GET /avatar?img=x%20onerror=alert(1) HTTP/1.1" 200 420
+185.220.101.14 - - [10/Oct/2023:14:11:18 -0700] "GET /admin/login HTTP/1.1" 403 160
+185.220.101.14 - - [10/Oct/2023:14:11:44 -0700] "GET /.git/HEAD HTTP/1.1" 403 145
+172.16.254.1 - - [10/Oct/2023:14:12:10 -0700] "GET /schedule.html HTTP/1.1" 200 2890
+45.55.12.99 - - [10/Oct/2023:14:13:02 -0700] "POST /login.php?user=root'%20OR%201=1-- HTTP/1.1" 200 1044
+194.32.12.45 - - [10/Oct/2023:14:14:00 -0700] "GET /favicon.ico HTTP/1.1" 200 540

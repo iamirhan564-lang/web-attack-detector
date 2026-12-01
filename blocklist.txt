@@ -1,15 +1,26 @@
 === РЕКОМЕНДАЦИИ ПО БЛОКИРОВКЕ IP ===
+Сгенерировано: 01.12.2026 07:08
 
-Для Windows (выполнить в cmd от админа):
-netsh advfirewall firewall add rule name="Block 192.241.221.5" dir=in action=block remoteip=192.241.221.5
+Для Windows (выполнить в cmd / PowerShell от администратора):
 netsh advfirewall firewall add rule name="Block 45.55.12.99" dir=in action=block remoteip=45.55.12.99
 netsh advfirewall firewall add rule name="Block 203.0.113.42" dir=in action=block remoteip=203.0.113.42
-netsh advfirewall firewall add rule name="Block 198.51.100.7" dir=in action=block remoteip=198.51.100.7
 netsh advfirewall firewall add rule name="Block 85.12.34.56" dir=in action=block remoteip=85.12.34.56
+netsh advfirewall firewall add rule name="Block 192.241.221.5" dir=in action=block remoteip=192.241.221.5
+netsh advfirewall firewall add rule name="Block 198.51.100.7" dir=in action=block remoteip=198.51.100.7
+netsh advfirewall firewall add rule name="Block 185.220.101.14" dir=in action=block remoteip=185.220.101.14
 
 Для Linux (iptables):
-iptables -A INPUT -s 192.241.221.5 -j DROP
-iptables -A INPUT -s 45.55.12.99 -j DROP
-iptables -A INPUT -s 203.0.113.42 -j DROP
-iptables -A INPUT -s 198.51.100.7 -j DROP
-iptables -A INPUT -s 85.12.34.56 -j DROP
+sudo iptables -A INPUT -s 45.55.12.99 -j DROP
+sudo iptables -A INPUT -s 203.0.113.42 -j DROP
+sudo iptables -A INPUT -s 85.12.34.56 -j DROP
+sudo iptables -A INPUT -s 192.241.221.5 -j DROP
+sudo iptables -A INPUT -s 198.51.100.7 -j DROP
+sudo iptables -A INPUT -s 185.220.101.14 -j DROP
+
+Для Linux (UFW):
+sudo ufw deny from 45.55.12.99 to any
+sudo ufw deny from 203.0.113.42 to any
+sudo ufw deny from 85.12.34.56 to any
+sudo ufw deny from 192.241.221.5 to any
+sudo ufw deny from 198.51.100.7 to any
+sudo ufw deny from 185.220.101.14 to any
