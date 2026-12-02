@@ -1,5 +1,5 @@
 === РЕКОМЕНДАЦИИ ПО БЛОКИРОВКЕ IP ===
-Сгенерировано: 01.12.2026 07:08
+Сгенерировано: 02.12.2026 18:06
 
 Для Windows (выполнить в cmd / PowerShell от администратора):
 netsh advfirewall firewall add rule name="Block 45.55.12.99" dir=in action=block remoteip=45.55.12.99

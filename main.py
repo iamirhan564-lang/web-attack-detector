@@ -111,15 +111,14 @@ def main():
                             }
                         )
 
-                        if sev == "High":
-                            alert_text = (
-                                f"🚨 ОБНАРУЖЕНА АТАКА!\n"
-                                f"Тип: {attack_name}\n"
-                                f"IP: {ip}\n"
-                                f"Уровень: {sev}"
-                            )
-                            if send_telegram_message(alert_text):
-                                print("📱 Уведомление отправлено в Telegram!")
+                        alert_text = (
+                            f"🚨 ОБНАРУЖЕНА АТАКА!\n"
+                            f"Тип: {attack_name}\n"
+                            f"IP: {ip}\n"
+                            f"Уровень: {sev}"
+                        )
+                        if send_telegram_message(alert_text):
+                            print("📱 Уведомление отправлено в Telegram!")
 
                         matched = True
                         break
